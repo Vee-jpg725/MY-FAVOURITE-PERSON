@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mum | Appreciation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+    --red: #8b0000;
+    --gold: #d4af37;
+    --soft-pink: #fff0f3;
+    --deep-pink: #ff4d6d;
+}
+
+body {
+    margin: 0;
+    background: #121212;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.screen { display: none; width: 95%; max-width: 450px; z-index: 10; text-align: center; color: white; }
+.active { display: block; animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+@keyframes zoomIn { 
+    from { opacity: 0; transform: scale(0.9); } 
+    to { opacity: 1; transform: scale(1); } 
+}
+
+/* Envelope */
+.luxury-envelope {
+    width: 300px; height: 200px;
+    background: var(--red);
+    margin: 40px auto;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    border-radius: 8px;
+}
+
+.luxury-flap {
+    position: absolute; top: 0; left: 0;
+    border-left: 150px solid transparent; 
+    border-right: 150px solid transparent;
+    border-top: 110px solid #6b0000;
+    transition: 0.8s; 
+    transform-origin: top;
+}
+
+.open .luxury-flap { transform: rotateX(180deg); }
+
+.gold-seal {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px; height: 65px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Dancing Script'; 
+    font-size: 2.2rem; 
+    color: #4b3621;
+}
+
+.script { font-family: 'Dancing Script', cursive; font-size: 2.8rem; }
+
+.white-card {
+    background: white; color: #333;
+    padding: 40px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn-premium {
+    background: var(--deep-pink);
+    color: white;
+    border: none;
+    padding: 15px 45px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.btn-premium:hover { transform: scale(1.1); }
+
+/* Final popup */
+#love-popup {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    z-index: 100;
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div id="s1" class="screen active">
+    <h1 class="script" style="color:white;">For My Mum</h1>
+    <div class="luxury-envelope" id="mainEnv" onclick="openMainEnvelope()">
+        <div class="luxury-flap"></div>
+        <div class="gold-seal">M</div>
+    </div>
+    <p style="opacity:0.6;">(Tap to open)</p>
+</div>
+
+<!-- Screen 2 -->
+<div id="s2" class="screen">
+    <div class="white-card">
+        <h2 class="script">Dear Mum,</h2>
+        <p>
+            Thank you for every sacrifice you've made for me.
+            Thank you for your love, your patience, and your strength.
+            You are the heart of our family and my biggest blessing.
+        </p>
+        <p>
+            I may not say it enough, but I appreciate you more than words can explain.
+        </p>
+        <button class="btn-premium" onclick="next(3)">Continue</button>
+    </div>
+</div>
+
+<!-- Screen 3 -->
+<div id="s3" class="screen">
+    <div class="white-card">
+        <h2 class="script">One Last Thing...</h2>
+        <p>
+            You are my hero, my safe place, and my greatest teacher.
+        </p>
+        <button class="btn-premium" onclick="triggerLovePopup()">GUESS WHAT?</button>
+    </div>
+</div>
+
+<!-- Final Popup -->
+<div id="love-popup">
+    <h1 class="script" style="color:white; font-size:3.5rem;">I Love You</h1>
+    <h2 style="color:white; font-family:sans-serif; letter-spacing:5px;">
+        SUPER DUPER MUCH
+    </h2>
+    <div style="font-size:5rem; margin:20px;">💖✨🥺</div>
+    <button class="btn-premium" onclick="location.reload()" style="background:white; color:var(--deep-pink);">
+        Replay
+    </button>
+</div>
+
+<script>
+function openMainEnvelope() {
+    document.getElementById('mainEnv').classList.add('open');
+    setTimeout(() => next(2), 1000);
+}
+
+function next(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+}
+
+function triggerLovePopup() {
+    const popup = document.getElementById('love-popup');
+    popup.style.display = 'flex';
+    confetti({
+        particleCount: 250,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+}
+</script>
+
+</body>
+</html>
